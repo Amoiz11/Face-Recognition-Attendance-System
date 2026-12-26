@@ -98,20 +98,6 @@ FACE RECOG. ATTENDANCE SYSTEM/
 
 ---
 
-## Application Screenshots
-
-> *Placeholders below are reserved for clean demo screenshots without real student photos or personal information.*
-
-| Home Page | Mark Attendance |
-| :---: | :---: |
-| ![Home Page Screenshot](docs/screenshots/home.png) | ![Mark Attendance Screenshot](docs/screenshots/mark_attendance.png) |
-
-| Register Student | Admin Panel |
-| :---: | :---: |
-| ![Register Student Screenshot](docs/screenshots/register.png) | ![Admin Panel Screenshot](docs/screenshots/admin_panel.png) |
-
----
-
 ## Prerequisites
 
 - **Python 3.10.11** (recommended and tested version)

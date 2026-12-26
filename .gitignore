@@ -21,6 +21,7 @@ temp_*.jpg
 # IDE & OS files
 .vscode/
 .idea/
+pyrightconfig.json
 .DS_Store
 Thumbs.db
 
