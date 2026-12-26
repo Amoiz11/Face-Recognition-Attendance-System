@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://www.ssuet.edu.pk/wp-content/uploads/Sir-Syed-University-of-Engineering-and-Technology.webp" type="image/webp">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+<!-- PASSWORD MODAL -->
+<div class="password-modal" id="passwordModal">
+    <div class="password-box">
+        <!-- CLOSE BUTTON (X) -->
+        <button class="close-password-modal" id="closePasswordModal" title="Back to Home">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <h2 class="password-title"><i class="fas fa-lock"></i> Admin Access Required</h2>
+        <p style="color: #7f8c8d; margin-bottom: 20px;">Enter admin password to access student registration</p>
+        <input type="password" class="password-input" id="adminPassword" placeholder="Enter password" maxlength="9" autocomplete="off">
+        <p class="password-error" id="passwordError"><i class="fas fa-times-circle"></i> Incorrect password!</p>
+        <button class="password-btn" id="submitPassword"><i class="fas fa-unlock"></i> Unlock Registration</button>
+        <p style="color: #95a5a6; font-size: 0.9rem; margin-top: 20px;"><i class="fas fa-info-circle"></i> Default: 12345</p>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <h1><i class="fas fa-user-plus"></i> Register Student</h1>
+    <p class="subtitle">Admin Panel - Student Face Registration</p>
+</header>
+
+<!-- MAIN -->
+<main class="page-container">
+    <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <h2 class="page-title"><i class="fas fa-user-graduate"></i> Student Registration</h2>
+
+    <!-- DUPLICATE ERROR MESSAGE (NEW) -->
+    <div class="duplicate-error" id="duplicateError">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="duplicateMessage"></span>
+    </div>
+
+    <!-- REAL WEBCAM - MIRROR FIX APPLIED! -->
+    <div class="camera-section">
+        <div class="camera-screen" id="cameraScreen">
+            <video id="video" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; border-radius:10px;"></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+        </div>
+        <p id="statusText">Click "Start Camera" to begin</p>
+        <div class="camera-buttons">
+            <button class="cam-btn start" id="startBtn"><i class="fas fa-play"></i> Start Camera</button>
+            <button class="cam-btn retry" id="retryBtn"><i class="fas fa-redo"></i> Retry</button>
+            <button class="cam-btn capture" id="captureBtn"><i class="fas fa-camera"></i> Capture Face</button>
+        </div>
+        <div class="captured-preview" id="previewContainer" style="display:none;">
+            <p style="color:#2ecc71; font-weight:bold; margin-bottom:10px;"><i class="fas fa-check-circle"></i> Face Captured!</p>
+            <img id="capturedImage" alt="Captured Face">
+        </div>
+        <p style="color: #bbb; font-size: 0.9rem; margin-top: 10px;"><i class="fas fa-info-circle"></i> Click 'Capture Face' when ready</p>
+    </div>
+
+    <!-- FORM WITH PARENT PHONE FIELD (UPDATED) -->
+    <div class="form-section" id="formSection">
+        <h3 class="form-title"><i class="fas fa-id-card"></i> Student Details</h3>
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" class="form-input" id="studentName" placeholder="Enter student's full name" required>
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-hashtag"></i> Roll Number</label>
+                <input type="text" class="form-input" id="studentRoll" placeholder="Format: 2025F-BSE-101" required>
+                <p class="phone-format">Format: 2025F-BSE-101 (Year-Session-Department-Number)</p>
+            </div>
+            
+            <!-- NEW: PARENT PHONE FIELD -->
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-phone"></i> Parent's WhatsApp Number</label>
+                <input type="tel" class="form-input" id="parentPhone" placeholder="03001234567" required>
+                <p class="phone-format">Format: 03001234567 (WhatsApp message will be sent to this number for attendance alerts)</p>
+                <div class="error-message" id="phoneError">Invalid phone number! Use format: 03001234567</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-users"></i> Section</label>
+                <select class="form-input" id="studentSection" required>
+                    <option value="">Select Section</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                    <option value="D">Section D</option>
+                    <option value="E">Section E</option>
+                    <option value="F">Section F</option>
+                    <option value="G">Section G</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-calendar-alt"></i> Semester</label>
+                <select class="form-input" id="studentSemester" required>
+                    <option value="">Select Semester</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Spring">Spring</option>
+                </select>
+            </div>
+        </div>
+        <button class="submit-btn" id="submitBtn"><i class="fas fa-save"></i> Save Student Record</button>
+    </div>
+</main>
+
+<div class="notification" id="notification">
+    <i class="fas fa-check-circle notification-icon"></i>
+    <div><strong id="notificationName">Ali Ahmed</strong> - Registered!</div>
+</div>
+
+<footer><p>© 2025 SSUET. All rights reserved.</p></footer>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

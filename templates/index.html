@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://www.ssuet.edu.pk/wp-content/uploads/Sir-Syed-University-of-Engineering-and-Technology.webp" type="image/webp">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-university"></i> Face Attendance System</h1>
+            <p class="subtitle">University Project - Automated Attendance Management</p>
+        </header>
+
+        <main>
+    <div class="features-grid">
+        <a href="/mark_attendance" class="feature-card">
+            <div class="icon"><i class="fas fa-camera"></i></div>
+            <h3>Mark Attendance</h3>
+            <p>Capture face to automatically mark attendance with timestamp.</p>
+            <button class="btn">Go to Attendance →</button>
+        </a>
+
+        <a href="/register" class="feature-card">
+            <div class="icon"><i class="fas fa-user-plus"></i></div>
+            <h3>Register Student</h3>
+            <p>Add new students with face capture and details.</p>
+            <button class="btn">Register Now →</button>
+        </a>
+
+        <a href="/students" class="feature-card">
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <h3>View Registered Students</h3>
+            <p>See all students registered in the system with photos.</p>
+            <button class="btn">View Students →</button>
+        </a>
+
+        <a href="/admin" class="feature-card">
+            <div class="icon"><i class="fas fa-lock"></i></div>
+            <h3>Admin Panel</h3>
+            <p>Access admin controls and system settings.</p>
+            <button class="btn">Admin Login →</button>
+        </a>
+    </div>
+</main>
+
+        <footer>
+            <p>© 2025 SSUET. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

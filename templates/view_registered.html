@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Registered Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://www.ssuet.edu.pk/wp-content/uploads/Sir-Syed-University-of-Engineering-and-Technology.webp" type="image/webp">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view_registered.css') }}">
+</head>
+<body>
+<div class="password-modal" id="passwordModal">
+    <div class="password-box">
+        <!-- CLOSE BUTTON (X) -->
+        <button class="close-password-modal" id="closePasswordModal" title="Back to Home">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <h2 class="password-title"><i class="fas fa-lock"></i> Admin Login</h2>
+        <input type="password" class="password-input" id="adminPassword" placeholder="Enter password" autocomplete="off">
+        <p class="password-error" id="passwordError">Incorrect password!</p>
+        <button class="password-btn" id="submitPassword">Login</button>
+        <p style="color: #95a5a6; font-size: 0.9rem; margin-top: 15px;">Default: 12345</p>
+    </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="edit-modal" id="editModal">
+    <div class="edit-box">
+        <button class="close-modal" id="closeEditModalBtn"><i class="fas fa-times"></i></button>
+        <h2 class="edit-title"><i class="fas fa-user-edit"></i> Edit Student</h2>
+        
+        <!-- Camera Section for Photo Update -->
+        <div class="camera-section-edit">
+            <p style="color: #bbb; margin-bottom: 10px;"><i class="fas fa-camera"></i> Update Photo (Optional)</p>
+            <div class="camera-screen-edit" id="editCameraScreen">
+                <img id="currentPhoto" src="" alt="Current Photo" style="display:none;">
+                <video id="editVideo" autoplay muted playsinline style="display:none;"></video>
+            </div>
+            <div id="editCameraControls">
+                <button class="cam-btn-small start" id="editStartBtn"><i class="fas fa-play"></i> Start Camera</button>
+                <button class="cam-btn-small capture" id="editCaptureBtn" style="display:none;"><i class="fas fa-camera"></i> Capture</button>
+            </div>
+            <canvas id="editCanvas" style="display:none;"></canvas>
+        </div>
+        
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" class="form-input" id="editName" placeholder="Enter student's full name">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-hashtag"></i> Roll Number</label>
+                <input type="text" class="form-input" id="editRoll" placeholder="Format: 2025F-BSE-101">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label"><i class="fas fa-phone"></i> Parent's WhatsApp Number</label>
+                <input type="tel" class="form-input" id="editParentPhone" placeholder="03001234567">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-users"></i> Section</label>
+                <select class="form-input" id="editSection">
+                    <option value="">Select Section</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                    <option value="D">Section D</option>
+                    <option value="E">Section E</option>
+                    <option value="F">Section F</option>
+                    <option value="G">Section G</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-calendar-alt"></i> Semester</label>
+                <select class="form-input" id="editSemester">
+                    <option value="">Select Semester</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Spring">Spring</option>
+                </select>
+            </div>
+        </div>
+        <div class="edit-buttons">
+            <button class="save-btn" id="saveEditBtn"><i class="fas fa-save"></i> Save Changes</button>
+            <button class="cancel-btn" id="cancelEditBtn"><i class="fas fa-times"></i> Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notificationText">Operation successful!</span>
+</div>
+
+<div class="container">
+    <header><h1><i class="fas fa-users"></i> Registered Students</h1><p class="subtitle">List of all registered students with photos</p></header>
+    <main class="page-container">
+        <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2 class="page-title"><i class="fas fa-list"></i> View Registered Students</h2>
+
+        <!-- ACTION BAR WITH CLEAR DATA BUTTON -->
+        <div class="action-bar">
+            <div>
+                <button class="clear-data-btn" onclick="confirmClearData()">
+                    <i class="fas fa-trash"></i> Clear All Data
+                </button>
+                <span class="warning-text">
+                    <i class="fas fa-exclamation-triangle"></i> Delete all students and records
+                </span>
+            </div>
+            <div style="color: #6c757d; font-size: 0.9rem;">
+                Total Students: <strong id="totalStudents">{{ students|length }}</strong>
+            </div>
+        </div>
+
+        <div class="student-list" id="studentList">
+            {% for student in students %}
+            <div class="student-card" data-roll="{{ student.roll }}" id="card-{{ student.roll }}">
+                <!-- 3 DOTS MENU -->
+                <div class="menu-container">
+                    <button class="menu-btn" onclick="toggleMenu(this)">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="menu-dropdown">
+                        <div class="menu-item edit" onclick="editStudent('{{ student.roll }}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </div>
+                        <div class="menu-item delete" onclick="deleteStudent('{{ student.roll }}', '{{ student.name }}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </div>
+                    </div>
+                </div>
+                
+                <img src="{{ url_for('static', filename='faces/' + student.roll + '.jpg') }}" class="student-img" id="img-{{ student.roll }}" alt="Student" onerror="this.src='https://via.placeholder.com/100?text=No+Photo'">
+                <div class="student-name" id="name-{{ student.roll }}">{{ student.name }}</div>
+                <div class="student-roll" id="roll-display-{{ student.roll }}">Roll: {{ student.roll }}</div>
+                <div class="student-roll" id="section-display-{{ student.roll }}" style="font-size: 0.85rem; color: #95a5a6;">Section: {{ student.section }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="no-data" id="noData" style="display: none;">
+            <i class="fas fa-user-slash"></i> No students registered yet.
+        </div>
+    </main>
+    <footer><p>© 2025 SSUET. All rights reserved.</p></footer>
+</div>
+
+    <script src="{{ url_for('static', filename='js/view_registered.js') }}"></script>
+</body>
+</html>

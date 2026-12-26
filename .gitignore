@@ -1,0 +1,33 @@
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs & temporary files
+*.log
+*.tmp
+temp_*.jpg
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private application data, credentials & backups
+admin_password.json
+students.json
+attendance.json
+attendance.json.backup
+static/faces/
+backups/

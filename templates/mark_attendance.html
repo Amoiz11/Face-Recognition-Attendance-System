@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css ">
+    <link rel="icon" href="https://www.ssuet.edu.pk/wp-content/uploads/Sir-Syed-University-of-Engineering-and-Technology.webp " type="image/webp">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+</head>
+<body>
+<header>
+    <h1><i class="fas fa-camera"></i> Smart Face Recognition</h1>
+    <p class="subtitle">Just show your face - No roll number needed!</p>
+</header>
+
+<main class="page-container">
+    <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <h2 class="page-title"><i class="fas fa-user-check"></i> Automated Attendance</h2>
+
+    <!-- REAL WEBCAM - MIRROR FIX APPLIED! -->
+    <div class="camera-section">
+        <div class="camera-screen" id="cameraScreen">
+            <video id="video" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; border-radius:10px;"></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+        </div>
+        <p id="statusText">Click "Start Camera" to begin face recognition</p>
+        <div class="camera-buttons">
+            <button class="cam-btn start" id="startBtn"><i class="fas fa-play"></i> Start Camera</button>
+            <button class="cam-btn retry" id="retryBtn"><i class="fas fa-redo"></i> Retry</button>
+            <button class="cam-btn capture" id="captureBtn"><i class="fas fa-camera"></i> Scan Face</button>
+        </div>
+        
+        <!-- SUCCESS BOX -->
+        <div class="result-box success" id="successBox" style="display:none;">
+            <i class="fas fa-check-circle result-icon"></i>
+            <h3>Attendance Marked!</h3>
+            <div class="student-card">
+                <h4 id="studentName">Ali Ahmed</h4>
+                <p><strong>Roll:</strong> <span id="studentRoll">CS-2023-101</span></p>
+                <p><strong>Date:</strong> <span id="dateStamp">15 Dec 2025</span></p>
+                <p><strong>Time:</strong> <span id="timeStamp">10:30:45 AM</span></p>
+            </div>
+        </div>
+        
+        <!-- ALREADY MARKED BOX (12 HOUR CHECK) -->
+        <div class="already-marked-box" id="alreadyMarkedBox" style="display:none;">
+            <i class="fas fa-clock result-icon"></i>
+            <h3 style="color: #f39c12;">Attendance Already Marked!</h3>
+            <div class="student-card">
+                <h4 id="alreadyStudentName">Ali Ahmed</h4>
+                <p><strong>Roll:</strong> <span id="alreadyStudentRoll">CS-2023-101</span></p>
+                <p><strong>Marked at:</strong> <span id="alreadyTime">10:30:45 AM</span></p>
+            </div>
+            <div class="countdown-timer" id="countdownTimer">
+                <i class="fas fa-hourglass-half"></i> <span id="remainingTime">11h 45m</span>
+            </div>
+            <p class="countdown-label">Remaining time before you can mark again</p>
+        </div>
+        
+        <!-- ERROR BOX -->
+        <div class="result-box error" id="errorBox" style="display:none;">
+            <i class="fas fa-exclamation-triangle result-icon"></i>
+            <h3 id="errorTitle">Face Not Recognized</h3>
+            <p id="errorMessage">This face is not registered in the system.</p>
+        </div>
+    </div>
+</main>
+
+<footer><p>© 2025 SSUET. All rights reserved.</p></footer>
+
+    <script src="{{ url_for('static', filename='js/attendance.js') }}"></script>
+</body>
+</html>
